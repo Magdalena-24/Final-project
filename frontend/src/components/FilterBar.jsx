@@ -4,7 +4,7 @@ const SORT_OPTIONS = [
   { value: "-createdAt", label: "Newest First" },
   { value: "createdAt", label: "Oldest First" },
   { value: "dueDate", label: "Due Date" },
-  { value: "priority", label: "Priority (High → Low)" },
+  { value: "-priority", label: "Priority (High → Low)" },
   { value: "name", label: "Name (A → Z)" },
 ];
 

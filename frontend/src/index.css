@@ -166,8 +166,12 @@ input, select { font-family: var(--font-body); }
 .task-tags { display: flex; gap: 6px; flex-wrap: wrap; }
 .tag { padding: 4px 10px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; color: #fff; }
 .tag-category { background: var(--color-tag-bg); }
-.tag-priority { background: #2b2730; }
 .tag-date { background: #cfa3a8; }
+
+/* Color-graded priority tags: red = High, amber = Medium, green = Low */
+.tag-priority-high { background: #e04b4b; }
+.tag-priority-medium { background: #e0a23b; }
+.tag-priority-low { background: #4caf7d; }
 
 .task-actions { display: flex; align-items: center; gap: 8px; }
 .btn-start {
@@ -178,7 +182,23 @@ input, select { font-family: var(--font-body); }
   font-weight: 600;
   font-size: 0.85rem;
 }
+.btn-edit { background: transparent; font-size: 1rem; color: #7a6b70; }
+.btn-edit:hover { color: var(--color-accent-dark); }
 .btn-delete { background: transparent; font-size: 1rem; color: #a34a4a; }
+
+/* ---------- Edit modal ---------- */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(58, 46, 51, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 50;
+}
+.modal-card { width: 100%; max-width: 420px; }
+.modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 
 /* ---------- Pagination ---------- */
 .pagination { display: flex; justify-content: center; align-items: center; gap: 16px; margin-top: 20px; }

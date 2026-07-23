@@ -1,6 +1,22 @@
 import { useState, useEffect, useCallback } from "react";
 import { getTasks, deleteTask as apiDeleteTask, updateTask as apiUpdateTask } from "../services/taskService";
 
+// Priority is stored as the text "Low" / "Medium" / "High", so sorting on
+// that field alphabetically gives High, Low, Medium — NOT the High → Low
+// → Low order a person actually wants. This map assigns each priority a
+// number so we can sort by rank instead of alphabet.
+export const PRIORITY_RANK = { High: 3, Medium: 2, Low: 1 };
+
+function sortByPriority(list, direction) {
+  // direction: "-priority" (High → Low) or "priority" (Low → High)
+  const sorted = [...list].sort((a, b) => {
+    const rankA = PRIORITY_RANK[a.priority] ?? 0;
+    const rankB = PRIORITY_RANK[b.priority] ?? 0;
+    return direction === "-priority" ? rankB - rankA : rankA - rankB;
+  });
+  return sorted;
+}
+
 // This hook owns all task-list state: the tasks themselves, loading/error
 // state, and every query param (search, filters, sort, pagination).
 // Any page can call useTasks() and get a fully working task list "for free".
@@ -36,7 +52,16 @@ export default function useTasks() {
 
       // Backend response shape can vary; handle the common possibilities
       // so this hook keeps working regardless of exact wrapping.
-      const list = data.tasks || data.data || (Array.isArray(data) ? data : []);
+      let list = data.tasks || data.data || (Array.isArray(data) ? data : []);
+
+      // The backend sorts the "priority" field as a plain string, which
+      // gives alphabetical order (High, Low, Medium) instead of rank order.
+      // We correct that here so the UI is always right, regardless of what
+      // the backend does — see PRIORITY_RANK above.
+      if (sort === "-priority" || sort === "priority") {
+        list = sortByPriority(list, sort);
+      }
+
       setTasks(list);
       setTotalPages(data.totalPages || 1);
       setTotalCount(data.totalCount ?? data.total ?? list.length);
@@ -70,6 +95,11 @@ export default function useTasks() {
     fetchTasks();
   };
 
+  const editTask = async (id, updates) => {
+    await apiUpdateTask(id, updates);
+    fetchTasks();
+  };
+
   return {
     tasks, totalPages, totalCount, loading, error,
     search, setSearch,
@@ -78,6 +108,6 @@ export default function useTasks() {
     statusFilter, setStatusFilter,
     sort, setSort,
     page, setPage,
-    fetchTasks, removeTask, toggleComplete,
+    fetchTasks, removeTask, toggleComplete, editTask,
   };
 }

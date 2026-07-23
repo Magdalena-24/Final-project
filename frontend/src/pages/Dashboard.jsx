@@ -8,9 +8,13 @@ import TaskList from "../components/TaskList";
 import SearchBar from "../components/SearchBar";
 import FilterBar from "../components/FilterBar";
 import Pagination from "../components/Pagination";
+import EditTaskModal from "../components/EditTaskModal";
 
 function Dashboard() {
   const [stats, setStats] = useState({});
+  // Holds the task currently being edited, or null when the modal is closed.
+  // Storing the whole task (not just an id) lets the modal pre-fill its form.
+  const [editingTask, setEditingTask] = useState(null);
   const {
     tasks, totalPages, loading, error,
     search, setSearch,
@@ -19,7 +23,7 @@ function Dashboard() {
     statusFilter, setStatusFilter,
     sort, setSort,
     page, setPage,
-    fetchTasks, removeTask, toggleComplete,
+    fetchTasks, removeTask, toggleComplete, editTask,
   } = useTasks();
 
   const loadStats = async () => {
@@ -53,6 +57,10 @@ function Dashboard() {
     await loadStats();
   };
 
+  const handleEditSave = async (id, updates) => {
+    await editTask(id, updates);
+  };
+
   return (
     <div className="page">
       <header className="topbar">
@@ -84,10 +92,19 @@ function Dashboard() {
             error={error}
             onToggleComplete={handleToggle}
             onDelete={handleDelete}
+            onEdit={setEditingTask}
           />
           <Pagination page={page} totalPages={totalPages} setPage={setPage} />
         </div>
       </div>
+
+      {editingTask && (
+        <EditTaskModal
+          task={editingTask}
+          onSave={handleEditSave}
+          onClose={() => setEditingTask(null)}
+        />
+      )}
     </div>
   );
 }

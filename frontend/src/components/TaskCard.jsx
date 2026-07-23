@@ -1,12 +1,18 @@
 import { useNavigate } from "react-router-dom";
 
-const PRIORITY_ABBR = { Low: "P3", Medium: "P2", High: "P1" };
+// Maps each priority to a CSS class instead of a "P1/P2/P3" label, so the
+// tag is color-coded (red/amber/green) and instantly scannable.
+const PRIORITY_CLASS = {
+  High: "tag-priority-high",
+  Medium: "tag-priority-medium",
+  Low: "tag-priority-low",
+};
 
 // TaskCard receives one task and callback functions via props. It never
 // fetches or mutates data itself — it just tells the parent "the user
-// clicked delete" or "the user clicked complete" and lets the parent decide
-// what to do. This keeps data-fetching logic in one place (useTasks).
-function TaskCard({ task, onToggleComplete, onDelete }) {
+// clicked delete/edit" and lets the parent decide what to do. This keeps
+// data-fetching logic in one place (useTasks).
+function TaskCard({ task, onToggleComplete, onDelete, onEdit }) {
   const navigate = useNavigate();
 
   const handleStart = () => {
@@ -29,7 +35,9 @@ function TaskCard({ task, onToggleComplete, onDelete }) {
 
       <div className="task-tags">
         <span className="tag tag-category">{task.category}</span>
-        <span className="tag tag-priority">{PRIORITY_ABBR[task.priority] || task.priority}</span>
+        <span className={`tag ${PRIORITY_CLASS[task.priority] || "tag-priority-medium"}`}>
+          {task.priority}
+        </span>
         {task.dueDate && (
           <span className="tag tag-date">{new Date(task.dueDate).toLocaleDateString()}</span>
         )}
@@ -39,6 +47,9 @@ function TaskCard({ task, onToggleComplete, onDelete }) {
         {!task.completed && (
           <button className="btn-start" onClick={handleStart}>▶ Start</button>
         )}
+        <button className="btn-edit" onClick={() => onEdit(task)} aria-label="Edit task">
+          ✎
+        </button>
         <button className="btn-delete" onClick={() => onDelete(task._id)} aria-label="Delete task">
           🗑
         </button>
