@@ -2,8 +2,15 @@ import { useState, useEffect, useRef } from "react";
 import { useParams, useLocation, useNavigate } from "react-router-dom";
 import useTimer from "../hooks/useTimer";
 import { startPomodoro, completePomodoro, extendPomodoro } from "../services/pomodoroService";
+import Navbar from "../components/Navbar";
 
 const TWENTY_FIVE_MIN = 25 * 60;
+
+const PRIORITY_CLASS = {
+  High: "tag-priority-high",
+  Medium: "tag-priority-medium",
+  Low: "tag-priority-low",
+};
 
 function Pomodoro() {
   const { taskId } = useParams();
@@ -15,6 +22,7 @@ function Pomodoro() {
   const [starting, setStarting] = useState(true);
   const [startError, setStartError] = useState(null);
   const [actionMessage, setActionMessage] = useState("");
+  const [sessionComplete, setSessionComplete] = useState(false);
   const hasStarted = useRef(false); // guards against double-start in StrictMode
 
   const timer = useTimer(TWENTY_FIVE_MIN);
@@ -38,11 +46,20 @@ function Pomodoro() {
     begin();
   }, [taskId]);
 
-  const handleComplete = async () => {
-    if (!session?._id) return;
+const handleComplete = async () => {
+  if (!session?._id) return;
+
+  try {
     await completePomodoro(session._id);
+
+    timer.pause();          // Stop the countdown
+    setSessionComplete(true);
+
     setActionMessage("Session marked complete! Nice work. 🎉");
-  };
+  } catch (err) {
+    setActionMessage(err.message || "Could not complete session.");
+  }
+};
 
   const handleExtend = async (minutes) => {
     if (!session?._id) return;
@@ -51,44 +68,85 @@ function Pomodoro() {
     setActionMessage(`Extended by ${minutes} minutes.`);
   };
 
+  const handlePauseResume = () => {
+    if (timer.isRunning) {
+      timer.pause();
+    } else {
+      timer.resume();
+    }
+  };
+
   return (
-    <div className="page pomodoro-page">
-      <button className="btn-back" onClick={() => navigate("/")}>← Back to Dashboard</button>
+    <div>
+      <Navbar />
+      <div className="page pomodoro-page">
+        <button className="btn-back" onClick={() => navigate("/dashboard")}>← Back to Dashboard</button>
 
-      <div className="card pomodoro-card">
-        <h2>{task?.name || "Focus Session"}</h2>
-        {task && (
-          <div className="task-tags" style={{ justifyContent: "center", marginBottom: "1rem" }}>
-            <span className="tag tag-category">{task.category}</span>
-            <span className="tag tag-priority">{task.priority}</span>
-          </div>
-        )}
-
-        {starting && <p>Starting your session...</p>}
-        {startError && <p className="error-text">{startError}</p>}
-
-        {!starting && !startError && (
-          <>
-            <div className={`timer-display ${timer.isFinished ? "timer-finished" : ""}`}>
-              {timer.display}
+        <div className="card pomodoro-card">
+          <p className="pomodoro-label">Current Task</p>
+          <h2>{task?.name || "Focus Session"}</h2>
+          {task && (
+            <div className="task-tags" style={{ justifyContent: "center", marginBottom: "1rem" }}>
+              <span className="tag tag-category">{task.category}</span>
+              <span className={`tag ${PRIORITY_CLASS[task.priority] || "tag-priority-medium"}`}>{task.priority}</span>
             </div>
+          )}
 
-            {!timer.isFinished && <p className="timer-hint">Stay focused. You've got this.</p>}
+          {starting && <p>Starting your session...</p>}
+          {startError && <p className="error-text">{startError}</p>}
 
-            {timer.isFinished && (
-              <div className="timer-actions">
-                <p>Time's up! Mark this session complete, or keep going:</p>
-                <div className="timer-buttons">
-                  <button className="btn-primary" onClick={handleComplete}>✓ Mark Complete</button>
-                  <button className="btn-secondary" onClick={() => handleExtend(10)}>+10 min</button>
-                  <button className="btn-secondary" onClick={() => handleExtend(25)}>+25 min</button>
-                </div>
+          {!starting && !startError && (
+            <>
+              <div className={`timer-display ${timer.isFinished ? "timer-finished" : ""}`}>
+                {timer.display}
               </div>
-            )}
 
-            {actionMessage && <p className="action-message">{actionMessage}</p>}
-          </>
-        )}
+              {!timer.isFinished && (
+                <div className="timer-buttons">
+                  <button className="btn-secondary" onClick={handlePauseResume}>
+                    {timer.isRunning ? "⏸ Pause" : "▶ Resume"}
+                  </button>
+                  <button className="btn-secondary" onClick={timer.reset}>↺ Reset</button>
+                  <button className="btn-secondary" onClick={() => handleExtend(10)}>+10</button>
+                  <button className="btn-secondary" onClick={() => handleExtend(25)}>+25</button>
+                 {!sessionComplete && (
+                    <button className="btn-primary" onClick={handleComplete}>
+                      Finish Session
+                    </button>
+                  )}
+                </div>
+              )}
+
+              {timer.isFinished && (
+                <div className="timer-actions">
+                  <p>Time's up! Mark this session complete, or keep going:</p>
+                  <div className="timer-buttons">
+                    <button className="btn-primary" onClick={handleComplete}>✓ Mark Complete</button>
+                    <button className="btn-secondary" onClick={() => handleExtend(10)}>+10 min</button>
+                    <button className="btn-secondary" onClick={() => handleExtend(25)}>+25 min</button>
+                    <button className="btn-secondary" onClick={timer.reset}>↺ Reset</button>
+                  </div>
+                </div>
+              )}
+
+             {actionMessage && (
+                <p className="action-message">
+                  {actionMessage}
+                </p>
+              )}
+
+              {sessionComplete && (
+                <button
+                  className="btn-primary"
+                  onClick={() => navigate("/dashboard")}
+                  style={{ marginTop: "1rem" }}
+                >
+                  Back to Dashboard
+                </button>
+              )}
+            </>
+          )}
+        </div>
       </div>
     </div>
   );

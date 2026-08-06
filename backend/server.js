@@ -5,6 +5,7 @@ const connectDB = require("./config/db");
 const taskRoutes = require("./routes/tasksRoutes");
 const pomodoroRoutes = require("./routes/pomodoro");
 const statsRoutes = require("./routes/stats");
+const authRoutes = require("./routes/auth");  
 
 
 connectDB();
@@ -16,7 +17,7 @@ app.use(express.json());
 app.use("/api/tasks", taskRoutes);
 app.use("/api/pomodoro",pomodoroRoutes);
 app.use("/api/stats",statsRoutes);
-
+app.use("/api/auth", authRoutes);
 
 // test route
 app.get("/", (req, res) => {

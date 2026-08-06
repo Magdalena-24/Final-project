@@ -2,6 +2,8 @@ const express = require("express");
 
 const router = express.Router();
 
+const requireAuth = require("../middleware/auth");   
+
 const {
   startSession,
   completeSession,
@@ -9,6 +11,7 @@ const {
   extendSession
 } = require("../controllers/pomodoroController");
 
+router.use(requireAuth);  
 
 router.get("/task/:taskId",getTaskSessions);
 router.post("/start", startSession);

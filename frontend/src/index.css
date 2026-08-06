@@ -224,3 +224,88 @@ input, select { font-family: var(--font-body); }
 .timer-hint { color: var(--color-text-muted); }
 .timer-buttons { display: flex; gap: 10px; justify-content: center; margin-top: 12px; flex-wrap: wrap; }
 .action-message { margin-top: 16px; font-weight: 600; color: var(--color-accent-dark); }
+.pomodoro-label { color: var(--color-text-muted); font-size: 0.85rem; margin-bottom: 4px; text-transform: uppercase; letter-spacing: 0.05em; }
+
+/* ---------- Navbar ---------- */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--color-card);
+  padding: 16px 32px;
+  box-shadow: var(--shadow-card);
+}
+.navbar-brand { font-family: var(--font-heading); font-size: 1.3rem; color: var(--color-accent-dark); font-weight: 700; text-decoration: none; }
+.navbar-links { display: flex; align-items: center; gap: 20px; }
+.navbar-links a { color: var(--color-text); text-decoration: none; font-weight: 600; font-size: 0.95rem; }
+.navbar-links a:hover { color: var(--color-accent-dark); }
+.navbar-user { color: var(--color-text-muted); font-size: 0.9rem; }
+.navbar-logout {
+  background: #f1e4e7;
+  color: var(--color-accent-dark);
+  padding: 8px 16px;
+  border-radius: var(--radius-sm);
+  font-weight: 600;
+  font-size: 0.85rem;
+}
+.navbar-logout:hover { background: #e8d3d8; }
+
+/* ---------- Landing page ---------- */
+.landing { min-height: 100vh; display: flex; flex-direction: column; }
+.landing-header { padding: 24px 32px; }
+.landing-logo { font-family: var(--font-heading); font-size: 1.5rem; font-weight: 700; color: var(--color-accent-dark); }
+.landing-hero {
+  flex: 1;
+  max-width: 640px;
+  margin: 0 auto;
+  padding: 60px 24px;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+.landing-hero h1 { font-size: 3rem; margin-bottom: 12px; }
+.landing-subhead { font-size: 1.3rem; font-weight: 700; color: var(--color-text); margin: 0 0 16px; }
+.landing-copy { color: var(--color-text-muted); font-size: 1.05rem; line-height: 1.6; margin-bottom: 28px; }
+.landing-features {
+  list-style: none;
+  padding: 0;
+  margin: 0 0 36px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  text-align: left;
+  font-weight: 600;
+}
+.landing-actions { display: flex; gap: 16px; }
+.landing-btn { text-decoration: none; text-align: center; min-width: 150px; display: inline-block; }
+
+/* ---------- Auth pages ---------- */
+.auth-page { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
+.auth-card { width: 100%; max-width: 400px; }
+.auth-card h2 { text-align: center; margin-bottom: 6px; }
+.auth-subtext { text-align: center; color: var(--color-text-muted); margin: 0 0 20px; }
+.auth-card form { display: flex; flex-direction: column; gap: 4px; }
+.auth-card label { font-size: 0.85rem; margin-top: 10px; margin-bottom: 4px; color: var(--color-text-muted); }
+.auth-card input {
+  padding: 10px 12px;
+  border: 1px solid #eee0e2;
+  border-radius: var(--radius-sm);
+  font-size: 0.95rem;
+  background: #fdfafb;
+}
+.auth-switch { text-align: center; margin-top: 18px; color: var(--color-text-muted); font-size: 0.9rem; }
+.auth-switch a { color: var(--color-accent-dark); font-weight: 600; text-decoration: none; }
+
+/* ---------- Analytics page ---------- */
+.analytics-summary { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 16px; margin-bottom: 24px; }
+.analytics-card { text-align: center; }
+.analytics-value { font-family: var(--font-heading); font-size: 2rem; color: var(--color-accent-dark); margin: 0 0 4px; }
+.analytics-label { color: var(--color-text-muted); font-size: 0.85rem; margin: 0; }
+
+.bar-chart { display: flex; flex-direction: column; gap: 12px; }
+.bar-row { display: grid; grid-template-columns: 90px 1fr 50px; align-items: center; gap: 10px; }
+.bar-day { font-size: 0.85rem; color: var(--color-text-muted); }
+.bar-track { background: #f7eef0; border-radius: 999px; height: 14px; overflow: hidden; }
+.bar-fill { background: var(--color-accent); height: 100%; border-radius: 999px; transition: width 0.3s ease; }
+.bar-value { font-size: 0.85rem; font-weight: 600; text-align: right; }

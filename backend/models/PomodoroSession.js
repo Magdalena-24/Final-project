@@ -7,6 +7,12 @@ const pomodoroSessionSchema = new mongoose.Schema({
     required: true
   },
 
+  user: {
+    type: mongoose.Schema.Types.ObjectId,
+    ref: "User",
+    required: true
+  },
+
   startTime: {
     type: Date,
     default: Date.now

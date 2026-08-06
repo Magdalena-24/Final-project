@@ -1,14 +1,46 @@
 import { Routes, Route } from "react-router-dom";
+import Landing from "./pages/Landing";
+import Login from "./pages/Login";
+import Signup from "./pages/Signup";
 import Dashboard from "./pages/Dashboard";
 import Pomodoro from "./pages/Pomodoro";
+import Analytics from "./pages/Analytics";
+import PrivateRoute from "./components/PrivateRoute";
 
-// Routes maps URL paths to page components. React Router swaps out what's
-// rendered here based on the current browser URL, without a full page reload.
+// Public routes: anyone can visit these.
+// Protected routes are wrapped in <PrivateRoute>, which redirects to
+// /login if nobody is signed in.
 function App() {
   return (
     <Routes>
-      <Route path="/" element={<Dashboard />} />
-      <Route path="/pomodoro/:taskId" element={<Pomodoro />} />
+      <Route path="/" element={<Landing />} />
+      <Route path="/login" element={<Login />} />
+      <Route path="/signup" element={<Signup />} />
+
+      <Route
+        path="/dashboard"
+        element={
+          <PrivateRoute>
+            <Dashboard />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/pomodoro/:taskId"
+        element={
+          <PrivateRoute>
+            <Pomodoro />
+          </PrivateRoute>
+        }
+      />
+      <Route
+        path="/analytics"
+        element={
+          <PrivateRoute>
+            <Analytics />
+          </PrivateRoute>
+        }
+      />
     </Routes>
   );
 }

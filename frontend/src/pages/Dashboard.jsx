@@ -9,8 +9,11 @@ import SearchBar from "../components/SearchBar";
 import FilterBar from "../components/FilterBar";
 import Pagination from "../components/Pagination";
 import EditTaskModal from "../components/EditTaskModal";
+import Navbar from "../components/Navbar";
+import { useAuth } from "../context/AuthContext";
 
 function Dashboard() {
+  const { user } = useAuth();
   const [stats, setStats] = useState({});
   // Holds the task currently being edited, or null when the modal is closed.
   // Storing the whole task (not just an id) lets the modal pre-fill its form.
@@ -62,49 +65,48 @@ function Dashboard() {
   };
 
   return (
-    <div className="page">
-      <header className="topbar">
-        <h1>🌸 Blossom Planner 🌸</h1>
-      </header>
+    <div>
+      <Navbar />
+      <div className="page">
+        <StatsBar stats={stats} />
 
-      <StatsBar stats={stats} />
-
-      <div className="hero">
-        <h2>What will I accomplish today?</h2>
-        <p>Stay focused, organised and productive with TaskFlow.</p>
-      </div>
-
-      <div className="dashboard-grid">
-        <TaskForm onCreate={handleCreate} />
-
-        <div className="card">
-          <h3 className="card-title">📋 Tasks</h3>
-          <SearchBar value={search} onChange={setSearch} />
-          <FilterBar
-            statusFilter={statusFilter} setStatusFilter={setStatusFilter}
-            category={category} setCategory={setCategory}
-            priority={priority} setPriority={setPriority}
-            sort={sort} setSort={setSort}
-          />
-          <TaskList
-            tasks={tasks}
-            loading={loading}
-            error={error}
-            onToggleComplete={handleToggle}
-            onDelete={handleDelete}
-            onEdit={setEditingTask}
-          />
-          <Pagination page={page} totalPages={totalPages} setPage={setPage} />
+        <div className="hero">
+          <h2>{user ? `${user.name}'s Tasks` : "What will I accomplish today?"}</h2>
+          <p>Stay focused, organised and productive with TaskFlow.</p>
         </div>
-      </div>
 
-      {editingTask && (
-        <EditTaskModal
-          task={editingTask}
-          onSave={handleEditSave}
-          onClose={() => setEditingTask(null)}
-        />
-      )}
+        <div className="dashboard-grid">
+          <TaskForm onCreate={handleCreate} />
+
+          <div className="card">
+            <h3 className="card-title">📋 Tasks</h3>
+            <SearchBar value={search} onChange={setSearch} />
+            <FilterBar
+              statusFilter={statusFilter} setStatusFilter={setStatusFilter}
+              category={category} setCategory={setCategory}
+              priority={priority} setPriority={setPriority}
+              sort={sort} setSort={setSort}
+            />
+            <TaskList
+              tasks={tasks}
+              loading={loading}
+              error={error}
+              onToggleComplete={handleToggle}
+              onDelete={handleDelete}
+              onEdit={setEditingTask}
+            />
+            <Pagination page={page} totalPages={totalPages} setPage={setPage} />
+          </div>
+        </div>
+
+        {editingTask && (
+          <EditTaskModal
+            task={editingTask}
+            onSave={handleEditSave}
+            onClose={() => setEditingTask(null)}
+          />
+        )}
+      </div>
     </div>
   );
 }
