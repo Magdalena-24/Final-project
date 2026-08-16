@@ -61,10 +61,10 @@ const getStats = async (req, res) => {
   }
 };
 
-// Monday 00:00:00 of the current week (local server time).
+
 function getStartOfWeek() {
   const now = new Date();
-  const day = now.getDay(); // 0 = Sunday, 1 = Monday, ... 6 = Saturday
+  const day = now.getDay(); 
   const diffToMonday = day === 0 ? 6 : day - 1;
   const start = new Date(now);
   start.setDate(now.getDate() - diffToMonday);
@@ -104,7 +104,7 @@ const getWeeklyStats = async (req, res) => {
     };
     sessions.forEach((s) => {
       const dayName = DAY_NAMES[new Date(s.endTime).getDay()];
-      weeklyFocusByDay[dayName] += (s.duration || 0) / 60; // minutes -> hours
+      weeklyFocusByDay[dayName] += (s.duration || 0) / 60; 
     });
 
     Object.keys(weeklyFocusByDay).forEach((day) => {

@@ -3,9 +3,7 @@ import { useState } from "react";
 const CATEGORIES = ["School", "Work", "Personal", "Health", "Other"];
 const PRIORITIES = ["Low", "Medium", "High"];
 
-// A "controlled form": every input's value comes from React state, and
-// every keystroke updates that state via onChange. This is the standard
-// React pattern — the DOM never holds form data on its own, React does.
+
 function TaskForm({ onCreate }) {
   const [name, setName] = useState("");
   const [category, setCategory] = useState(CATEGORIES[0]);
@@ -14,13 +12,13 @@ function TaskForm({ onCreate }) {
   const [submitting, setSubmitting] = useState(false);
 
   const handleSubmit = async (e) => {
-    e.preventDefault(); // stop the browser's default full-page-reload form submit
+    e.preventDefault(); 
     if (!name.trim()) return;
 
     setSubmitting(true);
     try {
       await onCreate({ name: name.trim(), category, priority, dueDate: dueDate || null });
-      // reset the form after a successful save
+   
       setName("");
       setCategory(CATEGORIES[0]);
       setPriority("Medium");

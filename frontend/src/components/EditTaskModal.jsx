@@ -3,15 +3,13 @@ import { useState } from "react";
 const CATEGORIES = ["School", "Work", "Personal", "Health", "Other"];
 const PRIORITIES = ["Low", "Medium", "High"];
 
-// A controlled form pre-filled with the task being edited. It's rendered
-// as an overlay ("modal") on top of the dashboard. `task` is the item being
-// edited; `onSave` and `onClose` are callbacks the parent (Dashboard) gives us.
+
 function EditTaskModal({ task, onSave, onClose }) {
   const [name, setName] = useState(task.name);
   const [category, setCategory] = useState(task.category);
   const [priority, setPriority] = useState(task.priority);
   const [dueDate, setDueDate] = useState(
-    task.dueDate ? task.dueDate.slice(0, 10) : "" // format for <input type="date">
+    task.dueDate ? task.dueDate.slice(0, 10) : "" 
   );
   const [saving, setSaving] = useState(false);
 
@@ -29,9 +27,7 @@ function EditTaskModal({ task, onSave, onClose }) {
   };
 
   return (
-    // Clicking the dark backdrop closes the modal; clicking inside the card
-    // does not (stopPropagation stops the click from "bubbling up" to the
-    // backdrop's own onClick).
+    
     <div className="modal-backdrop" onClick={onClose}>
       <div className="card modal-card" onClick={(e) => e.stopPropagation()}>
         <h3 className="card-title">✎ Edit Task</h3>

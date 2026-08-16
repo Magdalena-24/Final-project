@@ -1,23 +1,18 @@
 import { useNavigate } from "react-router-dom";
 
-// Maps each priority to a CSS class instead of a "P1/P2/P3" label, so the
-// tag is color-coded (red/amber/green) and instantly scannable.
+
 const PRIORITY_CLASS = {
   High: "tag-priority-high",
   Medium: "tag-priority-medium",
   Low: "tag-priority-low",
 };
 
-// TaskCard receives one task and callback functions via props. It never
-// fetches or mutates data itself — it just tells the parent "the user
-// clicked delete/edit" and lets the parent decide what to do. This keeps
-// data-fetching logic in one place (useTasks).
+
 function TaskCard({ task, onToggleComplete, onDelete, onEdit }) {
   const navigate = useNavigate();
 
   const handleStart = () => {
-    // We pass the full task object through route "state" so the Pomodoro
-    // page doesn't need a separate fetch to know what it's timing.
+    
     navigate(`/pomodoro/${task._id}`, { state: { task } });
   };
 

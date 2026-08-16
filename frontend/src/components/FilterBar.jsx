@@ -8,9 +8,7 @@ const SORT_OPTIONS = [
   { value: "name", label: "Name (A → Z)" },
 ];
 
-// This component is "controlled" from the outside: it receives current
-// values + setter functions as props, and just renders the right UI.
-// All the actual state lives in the useTasks hook, one level up.
+
 function FilterBar({
   statusFilter, setStatusFilter,
   category, setCategory,

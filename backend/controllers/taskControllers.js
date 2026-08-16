@@ -1,6 +1,6 @@
 const Task = require("../models/Task");
 
-// CREATE
+
 const createTask = async (req, res) => {
   try {
     const task = await Task.create({
@@ -14,7 +14,7 @@ const createTask = async (req, res) => {
   }
 };
 
-// READ
+
 const getTasks = async (req, res) => {
   try {
     const filter = { user: req.userId };

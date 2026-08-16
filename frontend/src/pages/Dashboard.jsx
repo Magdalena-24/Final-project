@@ -15,8 +15,7 @@ import { useAuth } from "../context/AuthContext";
 function Dashboard() {
   const { user } = useAuth();
   const [stats, setStats] = useState({});
-  // Holds the task currently being edited, or null when the modal is closed.
-  // Storing the whole task (not just an id) lets the modal pre-fill its form.
+
   const [editingTask, setEditingTask] = useState(null);
   const {
     tasks, totalPages, loading, error,
@@ -42,8 +41,6 @@ function Dashboard() {
     loadStats();
   }, []);
 
-  // After any action that changes task data, refresh both the list and
-  // the stats cards, since e.g. completing a task changes both.
   const handleCreate = async (taskData) => {
     await createTask(taskData);
     await fetchTasks();

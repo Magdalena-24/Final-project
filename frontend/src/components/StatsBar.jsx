@@ -1,5 +1,3 @@
-// Purely presentational component: receives data via props and renders it.
-// It has no state and no idea where the numbers come from.
 function StatsBar({ stats }) {
   const items = [
     { icon: "✔", label: "Completed", value: `${stats.completedTasks ?? 0}/${stats.totalTasks ?? 0}` },

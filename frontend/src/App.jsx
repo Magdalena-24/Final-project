@@ -6,10 +6,8 @@ import Dashboard from "./pages/Dashboard";
 import Pomodoro from "./pages/Pomodoro";
 import Analytics from "./pages/Analytics";
 import PrivateRoute from "./components/PrivateRoute";
+import Calendar from "./pages/Calendar";
 
-// Public routes: anyone can visit these.
-// Protected routes are wrapped in <PrivateRoute>, which redirects to
-// /login if nobody is signed in.
 function App() {
   return (
     <Routes>
@@ -41,7 +39,9 @@ function App() {
           </PrivateRoute>
         }
       />
+      <Route path="/calendar" element={<PrivateRoute><Calendar /></PrivateRoute>} />
     </Routes>
+    
   );
 }
 

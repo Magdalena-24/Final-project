@@ -15,8 +15,6 @@ function Analytics() {
         const weekly = await getWeeklyStats();
         setData(weekly);
       } catch (err) {
-        // This endpoint may not exist on the backend yet — see
-        // BACKEND_CHANGES.md for what GET /api/stats/weekly should return.
         setError("Weekly analytics aren't available yet — the backend needs a /api/stats/weekly endpoint. See BACKEND_CHANGES.md.");
       } finally {
         setLoading(false);
