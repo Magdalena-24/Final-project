@@ -15,7 +15,7 @@ const app = express();
 app.use(cors({
   origin: [
     "http://localhost:5173",              // local dev
-    "https://final-project-peach-nu.vercel.app/" // deployed frontend
+    "https://final-project-peach-nu.vercel.app" // deployed frontend
   ],
   credentials: true
 }));
