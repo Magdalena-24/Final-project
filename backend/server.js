@@ -12,7 +12,13 @@ connectDB();
 const app = express();
 
 // middleware
-app.use(cors());
+app.use(cors({
+  origin: [
+    "http://localhost:5173",              // local dev
+    "https://final-project-peach-nu.vercel.app/" // deployed frontend
+  ],
+  credentials: true
+}));
 app.use(express.json());
 app.use("/api/tasks", taskRoutes);
 app.use("/api/pomodoro",pomodoroRoutes);
